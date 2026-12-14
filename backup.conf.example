@@ -1,0 +1,27 @@
+# ==============================================================================
+# Configuration Template for Hardened Linux JIT Backup Utility
+# Copy this file to /etc/jit-backup/backup.conf and customize for your system.
+# ==============================================================================
+
+# Local destination directory where rolling snapshots (backup0..backupN) are stored
+BACKUP_DIR="/var/backups/jit-backup"
+
+# Remote SSH user and host IP to pull files from (use 127.0.0.1 for local testing)
+REMOTE_USER="backupuser"
+REMOTE_HOST="127.0.0.1"
+SSH_PORT=22
+
+# Number of rolling point-in-time snapshots to retain (10 keeps backup0 through backup9)
+RETAIN_COUNT=10
+
+# Abort backup before rotating if target disk usage reaches this percentage
+MAX_DISK_USAGE=90
+
+# Set to "true" to dynamically open/close SSH port via UFW or firewalld during sync
+MANAGE_FIREWALL=true
+
+# Custom systemd-journald syslog identifier
+LOGGER_TOPIC="jit-backup"
+
+# Optional: Discord, Slack, or MS Teams webhook URL for instant failure alerts
+WEBHOOK_URL=""
